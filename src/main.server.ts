@@ -1,7 +1,7 @@
-export { AppServerModule as default } from './app/app.module.server';
-import { environment } from './environments/environment';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { mainConfig } from './main';
 
-if (true === environment?.ssrIgnoresSsl) {
-    console.warn('main.server.ts: SSR is running with SSL Certificate Checking disabled because environment.ssrIgnoresSsl is true.');
-    process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
-}
+const bootstrap = () => bootstrapApplication(AppComponent, mainConfig);
+
+export default bootstrap;
