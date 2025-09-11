@@ -15,6 +15,7 @@
         [isLoading]="isLoading()"
         (clientEdit)="onEdit($event)"
         (clientDelete)="onDelete($event)"
+        (clientViewDeatils)="onDetails($event)"
       ></app-client-list>
     </div>
   </div>
@@ -31,3 +32,11 @@
   (cancelled)="onCancelDelete()"
 >
 </app-confirmation-dialog>
+
+<app-client-details-dialog
+  [isVisible]="showDetailsDialog()"
+  [client]="clientToView()"
+  (closed)="onCloseDetails()"
+  (editRequested)="onEdit($event)"
+>
+</app-client-details-dialog>

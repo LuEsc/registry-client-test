@@ -20,6 +20,7 @@ import {
 } from '../../../utils/message.constants';
 import { ClientFormComponent } from '../components/client-form/client-form.component';
 import { ClientListComponent } from '../components/client-list/client-list.component';
+import { ClientDetailsDialogComponent } from '../components/client-details-dialog/client-details-dialog.component';
 
 @Component({
   selector: 'app-client-management',
@@ -29,6 +30,7 @@ import { ClientListComponent } from '../components/client-list/client-list.compo
     ClientListComponent,
     NotificationMessageComponent,
     ConfirmationDialogComponent,
+    ClientDetailsDialogComponent,
   ],
   templateUrl: './client-management.component.html',
   styleUrl: './client-management.component.css',
@@ -38,6 +40,7 @@ export class ClientManagementComponent implements OnInit, OnDestroy {
   notificationService = inject(NotificationService);
   clientToEdit = signal<Client | null>(null);
   clientToDelete = signal<Client | null>(null);
+  clientToView = signal<Client | null>(null);
 
   // computed signals to load clients from service
   clients = computed<Client[]>(() => this.clientService.getClients());
@@ -49,6 +52,9 @@ export class ClientManagementComponent implements OnInit, OnDestroy {
   //signals to handle delete confirmation
   showDeleteDialog = signal<boolean>(false);
   isDeletingClient = signal<boolean>(false);
+
+  // signals to handle details confirmation
+  showDetailsDialog = signal<boolean>(false);
 
   // destroy$ to unsubscribe from observables
   private destroy$ = new Subject<void>();
@@ -101,6 +107,17 @@ export class ClientManagementComponent implements OnInit, OnDestroy {
 
   onCancelDelete() {
     this.closeDeleteDialog();
+  }
+
+  onDetails(client: Client) {
+    console.log('view =', client);
+    this.clientToView.set(client);
+    this.showDetailsDialog.set(true);
+  }
+
+  onCloseDetails() {
+    this.showDetailsDialog.set(false);
+    this.clientToView.set(null);
   }
 
   // avoid to edit client after delete if client id is the same to clientToEdit
