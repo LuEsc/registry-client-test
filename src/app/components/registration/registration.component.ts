@@ -2,14 +2,17 @@ import { Component } from '@angular/core';
 
 import { ClientService } from '../../services/client.service';
 import { Client } from '../../interfaces/client';
-import { NgForm } from '@angular/forms';
+import { NgForm, FormsModule } from '@angular/forms';
+import { NgFor } from '@angular/common';
 
 const clientCollection: Client[] = [];
 
 @Component({
-  selector: 'app-registration',
-  templateUrl: './registration.component.html',
-  styleUrls: ['./registration.component.css']
+    selector: 'app-registration',
+    templateUrl: './registration.component.html',
+    styleUrls: ['./registration.component.css'],
+    standalone: true,
+    imports: [FormsModule, NgFor]
 })
 
 export class RegistrationComponent {
