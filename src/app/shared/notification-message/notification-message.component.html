@@ -1,0 +1,12 @@
+@if (notification(); as notif) {
+<div
+  class="alert"
+  [ngClass]="{
+    'alert-success': notif.type === 'success',
+    'alert-danger': notif.type === 'error',
+    'alert-info': notif.type === 'info'
+  }"
+>
+  {{ notif.text }}
+</div>
+}

@@ -1,9 +1,10 @@
 [
   {
-    "Id": 1,
-    "Name": "Juan",
-    "FirstName": "Garza",
-    "LastName": "Perez",
-    "Phone": "324234"
+    "id": "1",
+    "name": "Juan",
+    "firstName": "Garza",
+    "lastName": "Perez",
+    "phone": "324234",
+    "email": "juan@gmail.com"
   }
 ]

@@ -1,0 +1,68 @@
+<div
+  class="modal"
+  [class.show]="isVisible"
+  [style.display]="isVisible ? 'block' : 'none'"
+>
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content shadow rounded-3">
+      <div class="modal-header">
+        <h5 class="modal-title d-flex align-items-center">
+          <i class="bi bi-person-circle me-2"></i>
+          Client Details
+        </h5>
+        <button type="button" class="btn-close" (click)="onClose()"></button>
+      </div>
+
+      @if (client) {
+      <div class="modal-body">
+        <div class="row g-3">
+          @for (field of fields; track field.key) { @if (field.type !== 'id') {
+          <div class="col-md-6">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi {{ field.icon }} me-2 text-secondary"></i>
+              <strong class="text-muted">{{ field.label }}</strong>
+            </div>
+
+            <div class="ms-4">
+              @if (getValue(field.key)) { @if (field.type === 'email') {
+              <a
+                [href]="'mailto:' + getValue(field.key)"
+                class="text-decoration-none"
+              >
+                {{ getValue(field.key) }}
+              </a>
+              } @else if (field.type === 'phone') {
+              <a
+                [href]="'tel:' + getValue(field.key)"
+                class="text-decoration-none"
+              >
+                {{ getValue(field.key) }}
+              </a>
+              } @else {
+              <span>{{ getValue(field.key) }}</span>
+              } } @else {
+              <span class="text-muted">Not specified</span>
+              }
+            </div>
+          </div>
+          } }
+        </div>
+      </div>
+      }
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="onClose()"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (isVisible) {
+<div class="modal-backdrop show" (click)="onClose()"></div>
+}

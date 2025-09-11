@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div style="width: 80%">
+    <div class="d-flex flex-column gap-4">
+      <app-notification-message></app-notification-message>
+
+      <app-client-form
+        [canClear]="canClear()"
+        [clientToEdit]="clientToEdit()"
+        (clientSubmit)="onSubmit($event)"
+      >
+      </app-client-form>
+
+      <app-client-list
+        [clients]="clients()"
+        [isLoading]="isLoading()"
+        (clientEdit)="onEdit($event)"
+        (clientDelete)="onDelete($event)"
+        (clientViewDeatils)="onDetails($event)"
+      ></app-client-list>
+    </div>
+  </div>
+</div>
+
+<app-confirmation-dialog
+  [isVisible]="showDeleteDialog()"
+  title="Eliminar Cliente"
+  message="¿Estás seguro de que deseas eliminar este cliente?"
+  [submessage]="'Cliente: ' + (clientToDelete()?.name || '')"
+  confirmText="Eliminar"
+  cancelText="Cancelar"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+>
+</app-confirmation-dialog>
+
+<app-client-details-dialog
+  [isVisible]="showDetailsDialog()"
+  [client]="clientToView()"
+  (closed)="onCloseDetails()"
+  (editRequested)="onEdit($event)"
+>
+</app-client-details-dialog>
