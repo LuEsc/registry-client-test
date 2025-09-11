@@ -115,13 +115,19 @@ export class ClientManagementComponent implements OnInit, OnDestroy {
   private saveOrUpdateClient(client: Client) {
     if (client.id) {
       this.clientService.updateClient(client.id, client);
+      this.canClear.set(true);
       this.notificationService.show('success', CLIENT_UPDATED_SUCCESSFULLY);
-    } else {
-      this.clientService.createClient(client);
-      this.notificationService.show('success', CLIENT_SAVED_SUCCESSFULLY);
+      return;
     }
 
-    this.canClear.set(true);
+    const response = this.clientService.createClient(client);
+
+    if (response.success) {
+      this.canClear.set(true);
+      this.notificationService.show('success', response.message);
+    } else {
+      this.notificationService.show('error', response.message);
+    }
   }
 
   private closeDeleteDialog() {

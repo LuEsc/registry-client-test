@@ -4,6 +4,11 @@ import { generateId } from '../utils/id-generator';
 import { LocalStorageUtil } from '../utils/local-storage';
 import { Observable, of, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { ClientResponse } from '../interfaces/ClientResponse';
+import {
+  CLIENT_SAVED_SUCCESSFULLY,
+  CLIENT_WITH_SAME_EMAIL_OR_PHONE_ALREADY_EXISTS,
+} from '../utils/message.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -21,19 +26,27 @@ export class ClientService {
   }
 
   // save client
-  public createClient(clientData: Client): Client {
+  public createClient(clientData: Client): ClientResponse {
+    if (this.isDuplicated(clientData)) {
+      return {
+        message: CLIENT_WITH_SAME_EMAIL_OR_PHONE_ALREADY_EXISTS,
+        success: false,
+      };
+    }
     const newClient: Client = {
       ...clientData,
       id: generateId(this.ID_PREFIX),
     };
 
-    console.log('newClient ID', generateId(this.ID_PREFIX));
-    console.log(newClient);
     const currentClients = this.clientsSignal();
     const updatedClients = [...currentClients, newClient];
 
     this.updateClients(updatedClients);
-    return newClient;
+    return {
+      message: CLIENT_SAVED_SUCCESSFULLY,
+      success: true,
+      data: newClient,
+    };
   }
 
   // update Client
@@ -84,6 +97,29 @@ export class ClientService {
     return this.http
       .get<Client[]>(this.JSON_PATH)
       .pipe(tap((clients) => this.updateClients(clients)));
+  }
+
+  private isDuplicated(client: Client): boolean {
+    return this.phoneExists(client.phone) || this.emailExists(client.email);
+  }
+
+  /**
+   * Verifica si existe un cliente con el mismo telefono
+   */
+  private phoneExists(phone: string, excludeId?: number): boolean {
+    return this.clientsSignal().some(
+      (client) => client.phone === phone && client.id !== excludeId
+    );
+  }
+
+  /**
+   * Verifica si existe un cliente con el mismo email
+   */
+  private emailExists(email: string, excludeId?: number): boolean {
+    if (!email) return false;
+    return this.clientsSignal().some(
+      (client) => client.email === email && client.id !== excludeId
+    );
   }
 
   // update list of clients for the signal and localstorage
