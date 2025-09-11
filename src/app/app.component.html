@@ -1,5 +1,5 @@
 <div class="d-flex flex-column min-vh-100">
-  <app-header variant="dark" customClass="border-bottom sticky-top">
+  <app-header variant="dark" customClass="border-bottom">
     <div class="container py-3">
       <div class="d-flex justify-content-between align-items-center flex-wrap">
         <div class="d-flex align-items-center mb-2 mb-md-0">
@@ -8,17 +8,15 @@
             <span class="text-secondary"> | {{ sectionTitle }}</span>
           </h5>
         </div>
-        <div class="d-flex align-items-center">
-          <button class="btn btn-light btn-sm">Admin</button>
-        </div>
       </div>
     </div>
   </app-header>
-  <main class="flex-grow-1 overflow-auto">
-    <router-outlet></router-outlet>
-  </main>
 
-  <app-footer variant="dark" customClass="border-top py-4">
+  <div class="flex-grow-1 py-3">
+    <router-outlet></router-outlet>
+  </div>
+
+  <app-footer variant="dark" customClass="border-top py-4 mt-auto">
     <div class="container">
       <div class="d-flex justify-content-between flex-wrap align-items-center">
         <small class="text-secondary mb-2 mb-md-0">{{ sectionTitle }}</small>

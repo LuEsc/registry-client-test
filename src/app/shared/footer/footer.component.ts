@@ -12,7 +12,7 @@ export class FooterComponent {
   @Input() customClass: string = '';
 
   get footerClass(): string {
-    const baseClass = `bg-${this.variant} fixed-bottom`;
+    const baseClass = `bg-${this.variant}`;
     const textClass = this.variant === 'light' ? 'text-dark' : 'text-light';
     return `${baseClass} ${textClass} ${this.customClass}`.trim();
   }

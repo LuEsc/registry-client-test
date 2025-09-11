@@ -1,5 +1,5 @@
-<div class="table-responsive">
-  <table class="table table-hover align-middle shadow-sm">
+<div class="table-responsive shadow-sm rounded">
+  <table class="table table-hover align-middle mb-0">
     <thead class="table-light">
       <tr>
         <th>Full Name</th>
@@ -11,7 +11,7 @@
     <tbody>
       @if (isLoading()) {
       <tr>
-        <td colspan="6" class="text-center py-4">
+        <td colspan="4" class="text-center py-4">
           <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
@@ -19,7 +19,7 @@
       </tr>
       } @if (!isLoading() && clients().length === 0) {
       <tr>
-        <td colspan="6" class="text-center text-muted py-4">
+        <td colspan="4" class="text-center text-muted py-4">
           No clients available
         </td>
       </tr>
@@ -29,22 +29,27 @@
         <td>{{ client.phone }}</td>
         <td>{{ client.email }}</td>
         <td class="text-center">
-          <button
-            type="button"
-            class="btn btn-sm me-2"
-            (click)="onEdit(client)"
-            title="Edit"
+          <div
+            class="d-flex justify-content-center gap-2 flex-column flex-sm-row"
           >
-            <i class="bi bi-pencil text-primary"></i>
-          </button>
-          <button
-            type="button"
-            class="btn btn-sm"
-            (click)="onDelete(client)"
-            title="Delete"
-          >
-            <i class="bi bi-trash text-danger"></i>
-          </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-primary"
+              (click)="onEdit(client)"
+              title="Edit"
+            >
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              (click)="onDelete(client)"
+              title="Delete"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
         </td>
       </tr>
       }

@@ -1,10 +1,10 @@
-<div class="w-100">
-  <div class="w-100">
+<div class="d-flex justify-content-center">
+  <div style="width: 80%">
     <div class="d-flex flex-column gap-4">
       <app-notification-message></app-notification-message>
 
       <app-client-form
-        [isSaved]="isSaved()"
+        [canClear]="canClear()"
         [clientToEdit]="clientToEdit()"
         (clientSubmit)="onSubmit($event)"
       >

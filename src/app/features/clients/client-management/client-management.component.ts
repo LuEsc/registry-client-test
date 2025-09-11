@@ -24,8 +24,10 @@ export class ClientManagementComponent implements OnInit {
 
   // computed signals to load clients from service
   clients = computed<Client[]>(() => this.clientService.getClients());
+
+  // signals to handle loading and clear states
   isLoading = signal<boolean>(false);
-  isSaved = signal<boolean>(false);
+  canClear = signal<boolean>(false);
 
   // load clients from service
   initialClients(): void {
@@ -44,23 +46,40 @@ export class ClientManagementComponent implements OnInit {
   }
 
   onEdit(client: Client) {
-    console.log(client);
+    if (!client.id) {
+      this.notificationService.show('error', 'Selected client is not valid');
+      return;
+    }
     this.clientToEdit.set(client);
   }
 
   onDelete(client: Client) {
     if (!client.id) {
+      this.notificationService.show('error', 'Selected client is not valid');
       return;
     }
+
+    this.clearClientToEditIfDeleted(client);
 
     this.clientService.deleteClient(client.id);
     this.notificationService.show('success', 'Client deleted successfully');
   }
 
+  // avoid to edit client after delete if client id is the same to clientToEdit
+  private clearClientToEditIfDeleted(client: Client): void {
+    if (this.clientToEdit()?.id === client.id) {
+      this.canClear.set(true);
+      this.clientToEdit.set(null);
+    }
+  }
+
+  // save or update client if client has id then update else create
   private saveOrUpdateClient(client: Client) {
+    console.log('entre editando => ', client);
     const mappedClient = this.mappedClientData(client);
 
     if (mappedClient.id) {
+      console.log('estoy editando');
       this.clientService.updateClient(mappedClient.id, mappedClient);
       this.notificationService.show('success', 'Client updated successfully');
     } else {
@@ -68,9 +87,11 @@ export class ClientManagementComponent implements OnInit {
       this.notificationService.show('success', 'Client saved successfully');
     }
 
-    this.isSaved.set(true);
+    console.log('entre => limpiando');
+    this.canClear.set(true);
   }
 
+  // map client data to client object adding name property
   private mappedClientData(client: Client): Client {
     return {
       ...client,
@@ -78,6 +99,7 @@ export class ClientManagementComponent implements OnInit {
     };
   }
 
+  // build full name from client data
   private buildFullName(clientData: Partial<Client>): string {
     return `${clientData.firstName ?? ''} ${clientData.lastName ?? ''}`.trim();
   }

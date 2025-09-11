@@ -19,20 +19,45 @@ import { SimpleChanges } from '@angular/core';
 })
 export class ClientFormComponent implements OnChanges {
   @Output() clientSubmit = new EventEmitter<Client>();
-  @Input() isSaved = false;
+  @Input() canClear = false;
   @Input() clientToEdit: Client | null = null;
 
   clientForm = new FormGroup({
-    firstName: new FormControl('', [Validators.required]),
-    lastName: new FormControl('', [Validators.required]),
-    phone: new FormControl('', [
+    firstName: new FormControl<string>('', [Validators.required]),
+    lastName: new FormControl<string>('', [Validators.required]),
+    phone: new FormControl<string>('', [
       Validators.required,
       Validators.pattern(/^[0-9]{7,15}$/),
       Validators.minLength(7),
       Validators.maxLength(15),
     ]),
-    email: new FormControl('', [Validators.required, Validators.email]),
+    email: new FormControl<string>('', [Validators.required, Validators.email]),
   });
+
+  onSubmit(): void {
+    if (this.clientForm.valid) {
+      const clientToSed: Client = {
+        firstName: this.getValue('firstName'),
+        lastName: this.getValue('lastName'),
+        phone: this.getValue('phone'),
+        email: this.getValue('email'),
+        name: '',
+      };
+
+      this.clientSubmit.emit(clientToSed);
+    } else {
+      this.clientForm.markAllAsTouched();
+    }
+  }
+
+  onCancel(): void {
+    this.resetForm();
+  }
+
+  // get value from form control avoiding null or undefined and error type
+  private getValue(controlName: keyof typeof this.clientForm.controls): string {
+    return this.clientForm.get(controlName)?.value ?? '';
+  }
 
   private populateForm(client: Client): void {
     this.clientForm.patchValue({
@@ -43,29 +68,17 @@ export class ClientFormComponent implements OnChanges {
     });
   }
 
+  private resetForm(): void {
+    this.clientForm.reset();
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['isSaved'] && this.isSaved) {
+    if (changes['canClear'] && this.canClear) {
       this.resetForm();
     }
 
     if (changes['clientToEdit'] && this.clientToEdit) {
       this.populateForm(this.clientToEdit);
     }
-  }
-
-  onSubmit(): void {
-    if (this.clientForm.valid) {
-      this.clientSubmit.emit(this.clientForm.value as any);
-    } else {
-      this.clientForm.markAllAsTouched();
-    }
-  }
-
-  onCancel(): void {
-    this.resetForm();
-  }
-
-  private resetForm(): void {
-    this.clientForm.reset();
   }
 }

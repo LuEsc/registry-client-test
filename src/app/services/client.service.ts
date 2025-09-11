@@ -41,7 +41,7 @@ export class ClientService {
     const clientIndex = currentClients.findIndex((c) => c.id === id);
 
     if (clientIndex === -1) {
-      return null;
+      return null; // client not found
     }
 
     const updatedClient = { ...currentClients[clientIndex], ...clientData };
