@@ -65,7 +65,7 @@ Contiene utilidades y herramientas que pueden ser utilizados por otros modulos.
 Contiene componentes que pueden ser utilizados por otros modulos.
 
 - **client-details-dialog**: componente que muestra los detalles de un cliente.
-- **client-form**: componente que muestra el formulario de creacion y edicion de un cliente.
+- **client-form**: componente que muestra el formulario de creacion.
 - **client-list**: componente que muestra la lista de clientes.
 - **confirmation-dialog**: componente que muestra un dialogo de confirmacion.
 
@@ -84,3 +84,4 @@ Para ejecutar el proyecto, se debe ejecutar el siguiente comando:
 ```bash
 ng serve
 ```
+
