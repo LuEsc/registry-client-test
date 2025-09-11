@@ -36,17 +36,18 @@ export class ClientFormComponent implements OnChanges {
 
   onSubmit(): void {
     if (this.clientForm.valid) {
-      const clientToSed: Client = {
+      const clientToSave: Client = {
         firstName: this.getValue('firstName'),
         lastName: this.getValue('lastName'),
         phone: this.getValue('phone'),
         email: this.getValue('email'),
+        id: this.clientToEdit?.id ?? '',
         name: '',
       };
 
-      this.clientSubmit.emit(clientToSed);
+      this.clientSubmit.emit(clientToSave);
     } else {
-      this.clientForm.markAllAsTouched();
+      this.clientForm.markAllAsTouched(); // mark all form controls as touched because the form is invalid
     }
   }
 

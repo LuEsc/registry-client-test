@@ -5,6 +5,12 @@ import { ClientService } from '../../../services/client.service';
 import { Client } from '../../../interfaces/client';
 import { NotificationMessageComponent } from '../../../shared/notification-message/notification-message.component';
 import { NotificationService } from '../../../shared/notification-message/notification.service';
+import {
+  CLIENT_DELETED_SUCCESSFULLY,
+  CLIENT_NOT_VALID,
+  CLIENT_SAVED_SUCCESSFULLY,
+  CLIENT_UPDATED_SUCCESSFULLY,
+} from '../../../utils/message.constants';
 
 @Component({
   selector: 'app-client-management',
@@ -47,7 +53,7 @@ export class ClientManagementComponent implements OnInit {
 
   onEdit(client: Client) {
     if (!client.id) {
-      this.notificationService.show('error', 'Selected client is not valid');
+      this.notificationService.show('error', CLIENT_NOT_VALID);
       return;
     }
     this.clientToEdit.set(client);
@@ -55,14 +61,14 @@ export class ClientManagementComponent implements OnInit {
 
   onDelete(client: Client) {
     if (!client.id) {
-      this.notificationService.show('error', 'Selected client is not valid');
+      this.notificationService.show('error', CLIENT_NOT_VALID);
       return;
     }
 
     this.clearClientToEditIfDeleted(client);
 
     this.clientService.deleteClient(client.id);
-    this.notificationService.show('success', 'Client deleted successfully');
+    this.notificationService.show('success', CLIENT_DELETED_SUCCESSFULLY);
   }
 
   // avoid to edit client after delete if client id is the same to clientToEdit
@@ -75,19 +81,16 @@ export class ClientManagementComponent implements OnInit {
 
   // save or update client if client has id then update else create
   private saveOrUpdateClient(client: Client) {
-    console.log('entre editando => ', client);
     const mappedClient = this.mappedClientData(client);
 
     if (mappedClient.id) {
-      console.log('estoy editando');
       this.clientService.updateClient(mappedClient.id, mappedClient);
-      this.notificationService.show('success', 'Client updated successfully');
+      this.notificationService.show('success', CLIENT_UPDATED_SUCCESSFULLY);
     } else {
       this.clientService.saveClient(mappedClient);
-      this.notificationService.show('success', 'Client saved successfully');
+      this.notificationService.show('success', CLIENT_SAVED_SUCCESSFULLY);
     }
 
-    console.log('entre => limpiando');
     this.canClear.set(true);
   }
 
