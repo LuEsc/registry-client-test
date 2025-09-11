@@ -59,3 +59,28 @@ Contiene utilidades y herramientas que pueden ser utilizados por otros modulos.
 - **message.constants**: archivo que contiene constantes de mensajes que se utilizan en toda la aplicacion.
 - **idGenerator**: archivo que contiene una funcion que genera un id unico para cada cliente.
 - **local-storage**: archivo que contiene funciones necesarios que maneja el almacenamiento de datos en el localStorage.
+
+### components/
+
+Contiene componentes que pueden ser utilizados por otros modulos.
+
+- **client-details-dialog**: componente que muestra los detalles de un cliente.
+- **client-form**: componente que muestra el formulario de creacion y edicion de un cliente.
+- **client-list**: componente que muestra la lista de clientes.
+- **confirmation-dialog**: componente que muestra un dialogo de confirmacion.
+
+## Instalacion de dependencias
+
+Para instalar las dependencias, se debe ejecutar el siguiente comando:
+
+```bash
+npm install
+```
+
+## Ejecucion
+
+Para ejecutar el proyecto, se debe ejecutar el siguiente comando:
+
+```bash
+ng serve
+```
