@@ -2,11 +2,12 @@
   <app-header variant="dark" customClass="border-bottom">
     <div class="container py-3">
       <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <div class="d-flex align-items-center mb-2 mb-md-0">
-          <h5 class="mb-0 text-light fw-normal">
-            Dashboard
-            <span class="text-secondary"> | {{ sectionTitle }}</span>
-          </h5>
+        <div class="d-flex align-items-center flex-wrap">
+          <i class="bi bi-people fs-2 text-secondary me-3"></i>
+          <div class="d-flex flex-column">
+            <h5 class="mb-0 text-light fw-normal">Client Management</h5>
+            <small class="text-secondary">Manage your clients easily</small>
+          </div>
         </div>
       </div>
     </div>
@@ -19,9 +20,11 @@
   <app-footer variant="dark" customClass="border-top py-4 mt-auto">
     <div class="container">
       <div class="d-flex justify-content-between flex-wrap align-items-center">
-        <small class="text-secondary mb-2 mb-md-0">{{ sectionTitle }}</small>
+        <small class="text-secondary mb-2 mb-md-0">
+          {{ sectionTitle }}
+        </small>
         <small class="text-light">
-          © 2025 Dashboard. Todos los derechos reservados.
+          © 2025 Dashboard. All rights reserved.
         </small>
       </div>
     </div>
