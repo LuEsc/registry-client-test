@@ -1,0 +1,21 @@
+<div class="w-100">
+  <div class="w-100">
+    <div class="d-flex flex-column gap-4">
+      <app-notification-message></app-notification-message>
+
+      <app-client-form
+        [isSaved]="isSaved()"
+        [clientToEdit]="clientToEdit()"
+        (clientSubmit)="onSubmit($event)"
+      >
+      </app-client-form>
+
+      <app-client-list
+        [clients]="clients()"
+        [isLoading]="isLoading()"
+        (clientEdit)="onEdit($event)"
+        (clientDelete)="onDelete($event)"
+      ></app-client-list>
+    </div>
+  </div>
+</div>

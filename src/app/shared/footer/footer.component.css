@@ -1,0 +1,13 @@
+footer {
+  margin-top: auto;
+}
+
+footer a {
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+footer a:hover {
+  opacity: 1;
+}
