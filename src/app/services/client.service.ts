@@ -21,12 +21,14 @@ export class ClientService {
   }
 
   // save client
-  public saveClient(clientData: Omit<Client, 'id'>): Client {
+  public createClient(clientData: Client): Client {
     const newClient: Client = {
-      id: generateId(this.ID_PREFIX),
       ...clientData,
+      id: generateId(this.ID_PREFIX),
     };
 
+    console.log('newClient ID', generateId(this.ID_PREFIX));
+    console.log(newClient);
     const currentClients = this.clientsSignal();
     const updatedClients = [...currentClients, newClient];
 
@@ -35,10 +37,7 @@ export class ClientService {
   }
 
   // update Client
-  updateClient(
-    id: string,
-    clientData: Partial<Omit<Client, 'id'>>
-  ): Client | null {
+  updateClient(id: string, clientData: Client): Client | null {
     const currentClients = this.clientsSignal();
     const clientIndex = currentClients.findIndex((c) => c.id === id);
 

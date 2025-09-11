@@ -19,3 +19,15 @@
     </div>
   </div>
 </div>
+
+<app-confirmation-dialog
+  [isVisible]="showDeleteDialog()"
+  title="Eliminar Cliente"
+  message="¿Estás seguro de que deseas eliminar este cliente?"
+  [submessage]="'Cliente: ' + (clientToDelete()?.name || '')"
+  confirmText="Eliminar"
+  cancelText="Cancelar"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+>
+</app-confirmation-dialog>
