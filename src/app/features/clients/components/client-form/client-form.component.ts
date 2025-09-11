@@ -23,6 +23,7 @@ export class ClientFormComponent implements OnChanges {
   @Input() clientToEdit: Client | null = null;
 
   clientForm = new FormGroup({
+    name: new FormControl<string>('', [Validators.required]),
     firstName: new FormControl<string>('', [Validators.required]),
     lastName: new FormControl<string>('', [Validators.required]),
     phone: new FormControl<string>('', [
@@ -37,12 +38,12 @@ export class ClientFormComponent implements OnChanges {
   onSubmit(): void {
     if (this.clientForm.valid) {
       const clientToSave: Client = {
+        name: this.getValue('name'),
         firstName: this.getValue('firstName'),
         lastName: this.getValue('lastName'),
         phone: this.getValue('phone'),
         email: this.getValue('email'),
         id: this.clientToEdit?.id ?? '',
-        name: '',
       };
 
       this.clientSubmit.emit(clientToSave);
@@ -62,15 +63,30 @@ export class ClientFormComponent implements OnChanges {
 
   private populateForm(client: Client): void {
     this.clientForm.patchValue({
+      name: client.name,
       firstName: client.firstName,
       lastName: client.lastName,
       phone: client.phone,
       email: client.email,
     });
+
+    // update form validity and errors
+    this.clientForm.updateValueAndValidity({ emitEvent: true });
+
+    console.log(this.clientForm);
+
+    // mark all form controls as touched because the form is invalid
+    this.markFormControlsAsTouched(this.clientForm);
   }
 
   private resetForm(): void {
     this.clientForm.reset();
+  }
+
+  private markFormControlsAsTouched(formGroup: FormGroup): void {
+    Object.values(formGroup.controls).forEach((control) => {
+      control.markAsTouched({ onlySelf: true });
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {

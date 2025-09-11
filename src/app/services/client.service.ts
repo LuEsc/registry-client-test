@@ -1,13 +1,17 @@
 import { Client } from './../interfaces/client';
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { generateId } from '../utils/id-generator';
 import { LocalStorageUtil } from '../utils/local-storage';
+import { Observable, of, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ClientService {
+  private http = inject(HttpClient);
   private readonly STORAGE_KEY = 'clients';
+  private readonly JSON_PATH = 'assets/Clients.json';
   private readonly ID_PREFIX = 'client-';
   private clientsSignal = signal<Client[]>([]);
 
@@ -23,8 +27,6 @@ export class ClientService {
       ...clientData,
     };
 
-    console.log(generateId(this.ID_PREFIX));
-    console.log(newClient);
     const currentClients = this.clientsSignal();
     const updatedClients = [...currentClients, newClient];
 
@@ -70,14 +72,19 @@ export class ClientService {
     this.updateClients([]);
   }
 
-  loadClients(): void {
+  loadClients(): Observable<Client[]> {
+    // verify if clients are in localStorage
     const savedClients = LocalStorageUtil.get<Client[]>(this.STORAGE_KEY);
-
     if (savedClients && savedClients.length > 0) {
-      this.clientsSignal.set(savedClients);
-    } else {
-      this.updateClients([]);
+      return of(savedClients).pipe(
+        tap((clients) => this.updateClients(clients))
+      );
     }
+
+    // load if no clients in localStorage
+    return this.http
+      .get<Client[]>(this.JSON_PATH)
+      .pipe(tap((clients) => this.updateClients(clients)));
   }
 
   // update list of clients for the signal and localstorage

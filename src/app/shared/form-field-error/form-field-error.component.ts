@@ -63,7 +63,7 @@ export class FormFieldErrorComponent {
   private shouldShowError(): boolean | null {
     return (
       this.control &&
-      this.control.dirty &&
+      this.control.touched &&
       this.control.invalid &&
       Object.keys(this.control.errors!).length > 0
     );

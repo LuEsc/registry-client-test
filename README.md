@@ -1,27 +1,61 @@
-# Examen
+# Examen | Client Management | Angular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.3.
+## Overview
 
-## Development server
+Este proyecto es una aplicación de gestión de clientes que permite crear, editar, eliminar y listar clientes.
+sigue de manera simplificada el feature-driven arquitectura para poder separar con claridad y modular la aplicacion. se hizo la migracion de este proyecto a arranque con standalone components eliminando el uso de modulos, para mejor claridad y legibilidad, aprovechando la simplicidad de este enfoque, permitiendo que cada componente declare sus propias dependencias, reduciendo el tamano de configuracion de modulos, mejorando asi la experiencia de desarrollo
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Estructura de proyecto
 
-## Code scaffolding
+    src/app/
+    ├── features/                    # Feature modules
+    │   └── clients/                 # Client management feature
+    ├── interfaces/                  # TypeScript interfaces and types
+    ├── services/                    # Application services
+    ├── shared/                      # Shared utilities and resources
+    └── utils/                       # Utility functions and classes
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Explicacion de la estructura
 
-## Build
+### features/
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Contiene modulos de caracteristicas de la logica del negocio organizados por dominio.
 
-## Running unit tests
+### features/clients
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Funcionalidad de gestion de clientes que contiene:
 
-## Running end-to-end tests
+- **Components**: Componentes Dumb (o solo UI).
+- **Componente contenedor**: Componente Smart que gestiona el estado y la logica de negocio.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Proposito: Encapsular toda la funcionalidad relacionada con clientes en un solo lugar. Siguiendo el principio de responsabilidad unica y cohesion.
 
-## Further help
+### Shared
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Contiene componentes y utilidades compartidas que pueden ser utilizados por otros modulos.
+
+- **footer**: componente con proyeccion de contenido que lo hace flexible para ser utilizado en cualquier parte de la aplicacion e incorporar contenido personalizado, manteniendo una base de estilos y estructura.
+- **notification-message**: componente que muestra notificaciones de manera centralizada y consistente en toda la aplicacion.
+- **notification-service**: servicio que maneja la logica de notificaciones.
+- **header**: componente con proyeccion de contenido que lo hace flexible para ser utilizado en cualquier parte de la aplicacion e incorporar contenido personalizado, manteniendo una base de estilos y estructura.
+- **form-field-error**: componente que muestra errores de validacion de formularios de manera centralizada y consistente en toda la aplicacion.
+
+### interfaces/
+
+Contiene interfaces y tipos de datos que pueden ser utilizados por otros modulos.
+
+- **Client**: interface que define la estructura de un cliente.
+
+### services/
+
+Contiene servicios de aplicacion que pueden ser utilizados por otros modulos.
+
+- **ClientService**: servicio que maneja la logica de negocio de clientes.
+
+### utils/
+
+Contiene utilidades y herramientas que pueden ser utilizados por otros modulos.
+
+- **message.constants**: archivo que contiene constantes de mensajes que se utilizan en toda la aplicacion.
+- **idGenerator**: archivo que contiene una funcion que genera un id unico para cada cliente.
+- **local-storage**: archivo que contiene funciones necesarios que maneja el almacenamiento de datos en el localStorage.

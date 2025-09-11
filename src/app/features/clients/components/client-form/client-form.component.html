@@ -1,29 +1,47 @@
 <form
   [formGroup]="clientForm"
   (ngSubmit)="onSubmit()"
-  class="p-4 border rounded bg-light shadow-sm mx"
+  class="container-md p-4 border rounded bg-light shadow-sm mx"
 >
   <div class="row mb-3">
-    <div class="col-md-6">
+    <div class="col-12 mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        placeholder="Enter name"
+      />
+      <app-form-field-error
+        [control]="clientForm.get('name')"
+        fieldName="Name"
+      ></app-form-field-error>
+    </div>
+
+    <div class="col-md-6 mb-3">
       <label for="firstName" class="form-label">First Name</label>
       <input
         id="firstName"
         type="text"
         class="form-control"
         formControlName="firstName"
+        placeholder="Enter first name"
       />
       <app-form-field-error
         [control]="clientForm.get('firstName')"
         fieldName="First Name"
       ></app-form-field-error>
     </div>
-    <div class="col-md-6">
+
+    <div class="col-md-6 mb-3">
       <label for="lastName" class="form-label">Last Name</label>
       <input
         id="lastName"
         type="text"
         class="form-control"
         formControlName="lastName"
+        placeholder="Enter last name"
       />
       <app-form-field-error
         [control]="clientForm.get('lastName')"
@@ -33,7 +51,7 @@
   </div>
 
   <div class="row mb-3">
-    <div class="col-md-6">
+    <div class="col-md-6 mb-3">
       <label for="phone" class="form-label">Phone</label>
       <input
         id="phone"
@@ -47,13 +65,15 @@
         fieldName="Phone"
       ></app-form-field-error>
     </div>
-    <div class="col-md-6">
+
+    <div class="col-md-6 mb-3">
       <label for="email" class="form-label">Email</label>
       <input
         id="email"
         type="email"
         class="form-control"
         formControlName="email"
+        placeholder="Enter email"
       />
       <app-form-field-error
         [control]="clientForm.get('email')"

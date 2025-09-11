@@ -1,4 +1,11 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { ClientFormComponent } from '../components/client-form/client-form.component';
 import { ClientListComponent } from '../components/client-list/client-list.component';
 import { ClientService } from '../../../services/client.service';
@@ -11,6 +18,7 @@ import {
   CLIENT_SAVED_SUCCESSFULLY,
   CLIENT_UPDATED_SUCCESSFULLY,
 } from '../../../utils/message.constants';
+import { Subject, takeUntil, tap } from 'rxjs';
 
 @Component({
   selector: 'app-client-management',
@@ -23,7 +31,7 @@ import {
   templateUrl: './client-management.component.html',
   styleUrl: './client-management.component.css',
 })
-export class ClientManagementComponent implements OnInit {
+export class ClientManagementComponent implements OnInit, OnDestroy {
   clientService = inject(ClientService);
   notificationService = inject(NotificationService);
   clientToEdit = signal<Client | null>(null);
@@ -35,15 +43,20 @@ export class ClientManagementComponent implements OnInit {
   isLoading = signal<boolean>(false);
   canClear = signal<boolean>(false);
 
+  // destroy$ to unsubscribe from observables
+  private destroy$ = new Subject<void>();
+
   // load clients from service
   initialClients(): void {
     this.isLoading.set(true);
 
-    try {
-      this.clientService.loadClients();
-    } finally {
-      this.isLoading.set(false);
-    }
+    this.clientService
+      .loadClients()
+      .pipe(
+        takeUntil(this.destroy$), // execute until destroy$ emits for unsubscribe
+        tap(() => this.isLoading.set(false))
+      )
+      .subscribe();
   }
 
   // submit client function if client has id then update else create
@@ -81,33 +94,23 @@ export class ClientManagementComponent implements OnInit {
 
   // save or update client if client has id then update else create
   private saveOrUpdateClient(client: Client) {
-    const mappedClient = this.mappedClientData(client);
-
-    if (mappedClient.id) {
-      this.clientService.updateClient(mappedClient.id, mappedClient);
+    if (client.id) {
+      this.clientService.updateClient(client.id, client);
       this.notificationService.show('success', CLIENT_UPDATED_SUCCESSFULLY);
     } else {
-      this.clientService.saveClient(mappedClient);
+      this.clientService.saveClient(client);
       this.notificationService.show('success', CLIENT_SAVED_SUCCESSFULLY);
     }
 
     this.canClear.set(true);
   }
 
-  // map client data to client object adding name property
-  private mappedClientData(client: Client): Client {
-    return {
-      ...client,
-      name: this.buildFullName(client),
-    };
-  }
-
-  // build full name from client data
-  private buildFullName(clientData: Partial<Client>): string {
-    return `${clientData.firstName ?? ''} ${clientData.lastName ?? ''}`.trim();
-  }
-
   ngOnInit(): void {
     this.initialClients();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }
